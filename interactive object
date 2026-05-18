@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Move Object on Canvas</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: white;
+        }
+        .instructions {
+            margin-bottom: 10px;
+            font-size: 18px;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">Use Arrow Keys to Move the Square</div>
+    <canvas id="myCanvas" width="600" height="400"></canvas>
+
+    <script>
+        // Get canvas and context
+        const canvas = document.getElementById('myCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Object properties
+        const square = {
+            x: 50,
+            y: 50,
+            width: 50,
+            height: 50,
+            speed: 10
+        };
+
+        // Draw the object
+        function drawSquare() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear canvas
+            ctx.fillStyle = '#2196F3';
+            ctx.fillRect(square.x, square.y, square.width, square.height);
+        }
+
+        // Move the object with arrow keys
+        document.addEventListener('keydown', (e) => {
+            switch (e.key) {
+                case 'ArrowUp':
+                    if (square.y > 0) square.y -= square.speed;
+                    break;
+                case 'ArrowDown':
+                    if (square.y < canvas.height - square.height) square.y += square.speed;
+                    break;
+                case 'ArrowLeft':
+                    if (square.x > 0) square.x -= square.speed;
+                    break;
+                case 'ArrowRight':
+                    if (square.x < canvas.width - square.width) square.x += square.speed;
+                    break;
+            }
+            drawSquare(); // Redraw after moving
+        });
+
+        // Initial draw
+        drawSquare();
+    </script>
+</body>
+</html>
